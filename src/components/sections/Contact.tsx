@@ -129,12 +129,12 @@ function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="contact-email" className="sr-only">Email</label>
+          <label htmlFor="contact-email" className="sr-only">Email or WhatsApp number</label>
           <input
             id="contact-email"
-            type="email"
+            type="text"
             required
-            placeholder="your@email.com"
+            placeholder="Email or WhatsApp number"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="h-11 w-full rounded-xl border border-ink/15 bg-white/80 px-3.5 text-[14px] text-ink placeholder:text-ash-400 focus:border-cobalt-600 focus:outline-none"
@@ -157,7 +157,7 @@ function ContactForm() {
 
       {status === "error" && <p className="text-[13px] text-ember-600">{errorMsg}</p>}
       {status === "sent" && (
-        <p className="text-[13px] text-emerald-700">Thanks! Your message has been sent to my inbox.</p>
+        <p className="text-[13px] text-emerald-700">Thanks! Your message has been sent to my inbox, I'll get back to you asap~!</p>
       )}
 
       <div className="flex flex-wrap items-center gap-3">
@@ -175,7 +175,7 @@ function ContactForm() {
           className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/20 bg-white/70 px-5 text-[14px] font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ash-50"
         >
           <WhatsAppIcon />
-          Chat on WhatsApp
+          Chat on WhatsApp now
         </a>
       </div>
     </form>

@@ -8,6 +8,7 @@ interface ContactPayload {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^[+\d][\d\s\-()]{6,20}$/;
 
 export async function POST(req: Request) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -26,20 +27,22 @@ export async function POST(req: Request) {
   }
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const contact = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
   if (!name || name.length > 120) {
     return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
   }
-  if (!EMAIL_RE.test(email) || email.length > 200) {
-    return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+  const isEmail = EMAIL_RE.test(contact);
+  const isPhone = PHONE_RE.test(contact);
+  if ((!isEmail && !isPhone) || contact.length > 200) {
+    return NextResponse.json({ error: "Please enter a valid email or WhatsApp number." }, { status: 400 });
   }
   if (!message || message.length > 4000) {
     return NextResponse.json({ error: "Please enter a message." }, { status: 400 });
   }
 
-  const from = process.env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
+  const from = process.env.RESEND_FROM_EMAIL || "Contact Form | Portfolio-v4 <onboarding@resend.dev>";
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -50,9 +53,9 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       from,
       to: [profile.email],
-      reply_to: email,
+      ...(isEmail ? { reply_to: contact } : {}),
       subject: `Portfolio message from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      text: `Name: ${name}\nEmail / WhatsApp: ${contact}\n\n${message}`,
     }),
   });
 
