@@ -174,7 +174,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         </svg>
         <Image
           src="/assets/logos/ar-mark.png"
-          alt="Abdullah Rubab"
+          alt="Ahmad Munab"
           width={384}
           height={291}
           priority
@@ -192,7 +192,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       </p>
 
       <p className="absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10.5px] uppercase tracking-[0.3em] text-ash-500">
-        Abdullah Rubab · Portfolio
+        Ahmad Munab · Portfolio
       </p>
     </div>
   );

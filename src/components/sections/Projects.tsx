@@ -98,9 +98,11 @@ function ProjectCard({ p, index, covered }: { p: Project; index: number; covered
             <Button href={p.live} external trailing={<ArrowUpRight width={17} height={17} />}>
               Live site
             </Button>
-            <Button href={p.code} external variant="outline" leading={<GitHub width={16} height={16} />}>
-              Code
-            </Button>
+            {p.code && (
+              <Button href={p.code} external variant="outline" leading={<GitHub width={16} height={16} />}>
+                Code
+              </Button>
+            )}
           </motion.div>
         </div>
       </motion.div>
@@ -114,15 +116,21 @@ function ProjectCard({ p, index, covered }: { p: Project; index: number; covered
         className="order-1 lg:order-2 lg:flex lg:items-center"
       >
         <div className="w-full">
-          <BrowserFrame
-            host={p.host}
-            href={p.live}
-            video={p.video}
-            poster={p.poster}
-            accent={p.accent}
-            title={p.title}
-            paused={covered}
-          />
+          {p.video || p.poster ? (
+            <BrowserFrame
+              host={p.host}
+              href={p.live}
+              video={p.video}
+              poster={p.poster}
+              accent={p.accent}
+              title={p.title}
+              paused={covered}
+            />
+          ) : (
+            <div className="aspect-[16/10] rounded-[20px] border border-white/[0.11] bg-ink flex items-center justify-center">
+              <span className="text-ash-400 text-sm">No preview available</span>
+            </div>
+          )}
         </div>
       </motion.div>
     </Panel>

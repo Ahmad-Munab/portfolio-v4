@@ -1,6 +1,6 @@
-# Abdullah Rubab — portfolio
+# Ahmad Munab — portfolio
 
-Personal site for [abdullahrubab.me](https://abdullahrubab.me): medical-imaging AI research and shipped products.
+Personal site for [munab.vercel.app](https://munab.vercel.app): medical-imaging AI research and shipped products.
 One page: a water hero, product-coloured project cards, then Publications, Experience, Achievements, Education (with language skills), Skills, Extracurricular activities and Contact. Light "paper" sheets alternate with dark sections.
 
 ## Stack

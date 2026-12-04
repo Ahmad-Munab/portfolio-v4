@@ -45,8 +45,9 @@ export default function BrowserFrame({
     () => true,
   );
   const src = mp4 ? video : video.replace(/\.mp4$/, ".webm");
+  const hasVideo = video && video.length > 0;
 
-  const canPlay = !reduce && !saveData;
+  const canPlay = !reduce && !saveData && hasVideo;
 
   useEffect(() => {
     const v = vidRef.current;

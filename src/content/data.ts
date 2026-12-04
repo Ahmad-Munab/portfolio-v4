@@ -1,28 +1,24 @@
 // Single source of truth for everything shown on the site.
-// Publication statuses follow the CV (Europass, Oct 2026). If a status changes
-// (e.g. RAM-ViT gets submitted), edit it here — the UI updates itself.
 
 export const profile = {
-  name: "Abdullah Rubab",
-  shortName: "Rubab",
-  role: "AI researcher & engineer",
-  tagline: "Medical imaging, intelligent systems, and products that ship.",
-  seeking: "Open to MSc · Sept 2027",
-  seekingLong: "MSc admissions · Sept 2027 · Europe & Australia",
+  name: "Ahmad Munab",
+  shortName: "Munab",
+  role: "Founder @AscendraLabs | Co-founder @ZenDevz",
+  tagline: "16 y/o Founder & SaaS Builder. AI Enthusiast.",
+  seeking: "Open to opportunities",
+  seekingLong: "Building modern solutions with brilliant young minds",
   location: "Dhaka, Bangladesh",
   timeZone: "Asia/Dhaka",
-  email: "rubab2712@gmail.com",
-  academicEmail: "rubab2305101813@diu.edu.bd",
-  cv: "/Rubab_CV_1.pdf",
-  site: "https://abdullahrubab.me",
+  email: "ahmadmunab22@gmail.com",
+  academicEmail: "",
+  cv: "",
+  site: "https://munab.vercel.app",
 } as const;
 
 export const socials = [
-  { id: "github", label: "GitHub", href: "https://github.com/ABRUBAB" },
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/abdullah-rubab-1a947a200/" },
-  { id: "scholar", label: "Google Scholar", href: "https://scholar.google.com/citations?user=Tm83UVUAAAAJ" },
-  { id: "orcid", label: "ORCID", href: "https://orcid.org/0009-0003-5063-9320" },
-  { id: "researchgate", label: "ResearchGate", href: "https://www.researchgate.net/profile/Abdullah-Rubab" },
+  { id: "github", label: "GitHub", href: "https://github.com/ahmad-munab" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ahmad-munab/" },
+  { id: "x", label: "X (Twitter)", href: "https://x.com/ahmadmunab" },
 ] as const;
 
 export type SocialId = (typeof socials)[number]["id"];
@@ -33,71 +29,257 @@ export interface Project {
   id: string;
   title: string;
   blurb: string;
-  accent: string; // sampled from each product's own UI
+  accent: string;
   badge?: string;
   role?: string;
   tags: string[];
   live: string;
   host: string;
   code: string;
-  video: string;
+  video: string | null;
   poster: string;
 }
 
-// Only products whose live UI was verified working (Oct 22, 2026).
 export const projects: Project[] = [
   {
-    id: "yinglong",
-    title: "YINGLONG",
-    blurb: "An AI agent that pays for you — and can't break your rules.",
-    accent: "#9bc53d",
-    badge: "Agent wallet · dual-chain",
-    tags: ["Solidity", "FISCO BCOS", "Base Sepolia", "Passkeys", "Next.js"],
-    live: "https://app.yinglong-agent.tech",
-    host: "app.yinglong-agent.tech",
-    code: "https://github.com/ABRUBAB/YINGLONG",
-    video: "/assets/projects/yinglong.mp4",
-    poster: "/assets/projects/yinglong-poster.webp",
+    id: "amar-syllabus",
+    title: "AmarSyllabus",
+    blurb: "A friendly study companion and academic platform for Bangladeshi NCTB and Madrasah curriculum students.",
+    accent: "#3b82f6",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://daily-porashuna.vercel.app/",
+    host: "daily-porashuna.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/amar-syllabus.png",
   },
   {
-    id: "neuralsched",
-    title: "NeuralSched",
-    blurb: "GPU-cluster middleware that places, greens and protects AI jobs.",
-    accent: "#8b7cff",
-    badge: "1st place · AI Hackathon 2026",
-    role: "Team Leader & ML Architect",
-    tags: ["GraphSAGE + PPO", "TCN forecasting", "Kubernetes / SLURM", "FastAPI"],
-    live: "https://neuralsched.vercel.app",
-    host: "neuralsched.vercel.app",
-    code: "https://github.com/ABRUBAB/neuralsched",
-    video: "/assets/projects/neuralsched.mp4",
-    poster: "/assets/projects/neuralsched-poster.webp",
+    id: "bengallaunch",
+    title: "BengalLaunch",
+    blurb: "A product discovery and launch platform for SaaS products, apps, and tools built by Bangladeshi builders.",
+    accent: "#10b981",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://www.bengallaunch.com/",
+    host: "bengallaunch.com",
+    code: "",
+    video: null,
+    poster: "/project-images/bengallaunch.png",
   },
   {
-    id: "shadowastra",
-    title: "ShadowAstra Atlas",
-    blurb: "Rehearse Moon and Mars missions on Earth's best analog sites.",
-    accent: "#e8c07a",
-    badge: "NASA Space Apps 2026 · Dhaka",
-    tags: ["React 19", "Three.js", "NASA + ESA data", "TypeScript"],
-    live: "https://shadowastra-atlas.vercel.app",
-    host: "shadowastra-atlas.vercel.app",
-    code: "https://github.com/ABRUBAB/ShadowAstra_Atlas",
-    video: "/assets/projects/shadowastra.mp4",
-    poster: "/assets/projects/shadowastra-poster.webp",
+    id: "ramadan-daily",
+    title: "Ramadan Daily",
+    blurb: "A daily companion app for Ramadan, providing accurate Sehri & Iftar timings, checklists, and notification features for Bangladesh.",
+    accent: "#8b5cf6",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://ramadan-daily.ascendralabs.com/",
+    host: "ramadan-daily.ascendralabs.com",
+    code: "",
+    video: null,
+    poster: "/project-images/ramadan-daily.png",
   },
   {
-    id: "uvera",
-    title: "UVERA",
-    blurb: "A trust layer that pauses mobile-money scams before the money moves.",
-    accent: "#c8ff3d",
-    badge: "4th place · AI DEV FEST 2026",
-    tags: ["FastAPI", "Next.js 16", "Bangla + English", "Risk AI"],
-    live: "https://uvera-ai.vercel.app",
-    host: "uvera-ai.vercel.app",
-    code: "https://github.com/ABRUBAB/takaresolve-ai-hackathon-2026",
-    video: "/assets/projects/uvera.mp4",
-    poster: "/assets/projects/uvera-poster.webp",
+    id: "acs-future-school",
+    title: "ACS Future School",
+    blurb: "Official website for ACS Future School, offering modern education solutions.",
+    accent: "#f59e0b",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    live: "https://acsfutureschool.com",
+    host: "acsfutureschool.com",
+    code: "",
+    video: null,
+    poster: "/project-images/acs-affiliation.png",
+  },
+  {
+    id: "admit-path",
+    title: "AdmitPath",
+    blurb: "A Marketplace Connecting College Applicants and Counselors",
+    accent: "#ef4444",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "PostgreSQL", "Supabase"],
+    live: "https://admit-path.com",
+    host: "admit-path.com",
+    code: "",
+    video: null,
+    poster: "/project-images/admit-path.png",
+  },
+  {
+    id: "preparify",
+    title: "Preparify",
+    blurb: "AI Powered Mock Interview Preparation Platform for the big4",
+    accent: "#06b6d4",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "OpenAI"],
+    live: "https://preparify-mvp.vercel.app/",
+    host: "preparify-mvp.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/preparify.png",
+  },
+  {
+    id: "abida-purvin",
+    title: "Abida Purvin",
+    blurb: "Portfolio website for the legendary singer Abida Parveen.",
+    accent: "#ec4899",
+    tags: ["Next.js", "Tailwind CSS"],
+    live: "https://abida-purvin-chowdhury.vercel.app",
+    host: "abida-purvin-chowdhury.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/abida-purvin-portfolio.png",
+  },
+  {
+    id: "supertodo",
+    title: "SuperTodo",
+    blurb: "A feature-rich todo application for productivity.",
+    accent: "#6366f1",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://supertodo.ascendralabs.com/",
+    host: "supertodo.ascendralabs.com",
+    code: "",
+    video: null,
+    poster: "/project-images/supertodo.png",
+  },
+  {
+    id: "b360",
+    title: "B360",
+    blurb: "Customer support and IT solutions",
+    accent: "#14b8a6",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    live: "https://b360-one.vercel.app/",
+    host: "b360-one.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/b360.png",
+  },
+  {
+    id: "ascendra-labs",
+    title: "AscendraLabs",
+    blurb: "Building modern solutions with brilliant young minds.",
+    accent: "#22c55e",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "PostgreSQL", "Supabase"],
+    live: "https://ascendralabs.com",
+    host: "ascendralabs.com",
+    code: "",
+    video: null,
+    poster: "/project-images/ascendra-labs.png",
+  },
+  {
+    id: "project-mate",
+    title: "ProjectMate",
+    blurb: "An AI Powered platform for project management and collaboration",
+    accent: "#a855f7",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Groq AI"],
+    live: "https://project-mate-develop.vercel.app",
+    host: "project-mate-develop.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/project-mate.png",
+  },
+  {
+    id: "promo-bars",
+    title: "PromoBars",
+    blurb: "A customizable promotion bar solution for e-commerce websites",
+    accent: "#f97316",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
+    live: "https://promo-bars.vercel.app",
+    host: "promo-bars.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/promo-bars.png",
+  },
+  {
+    id: "nano-link",
+    title: "Nano Link",
+    blurb: "URL shortener with analytics and custom links",
+    accent: "#0ea5e9",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "PostgreSQL"],
+    live: "https://nano-link.vercel.app",
+    host: "nano-link.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/nano-link.png",
+  },
+  {
+    id: "munab-ai",
+    title: "Munab AI",
+    blurb: "AI-powered assistant for developers and content creators",
+    accent: "#84cc16",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI"],
+    live: "https://munab-ai.vercel.app",
+    host: "munab-ai.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/munab-ai.png",
+  },
+  {
+    id: "2-cents-podcast",
+    title: "2 Cents Podcast",
+    blurb: "Portfolio site for a popular podcast series.",
+    accent: "#d946ef",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://2centspodcast-demo.ascendralabs.com/",
+    host: "2centspodcast-demo.ascendralabs.com",
+    code: "",
+    video: null,
+    poster: "/project-images/2-cents-podcast-portfolio.png",
+  },
+  {
+    id: "bikroybot",
+    title: "BikroyBot",
+    blurb: "Automated bot for Bikroy.com marketplace.",
+    accent: "#eab308",
+    tags: ["Python", "TypeScript"],
+    live: "https://bikroybot.vercel.app/",
+    host: "bikroybot.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/bikroybot.png",
+  },
+  {
+    id: "clipping-path",
+    title: "Clipping Path",
+    blurb: "Image editing service provider website.",
+    accent: "#64748b",
+    tags: ["Next.js", "Tailwind CSS"],
+    live: "https://clippath-one.vercel.app/",
+    host: "clippath-one.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/clipping-path.png",
+  },
+  {
+    id: "hd-real-estate",
+    title: "HD Real Estate",
+    blurb: "Real estate portfolio showcasing premium properties.",
+    accent: "#0f172a",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://hd-real-estate-portfolio.vercel.app/",
+    host: "hd-real-estate-portfolio.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/hd-real-estate-portfolio.png",
+  },
+  {
+    id: "ramadan-times",
+    title: "Ramadan Times",
+    blurb: "Application for tracking Ramadan timings and schedules.",
+    accent: "#7c3aed",
+    tags: ["Next.js", "TypeScript"],
+    live: "https://ramadan-times.netlify.app/",
+    host: "ramadan-times.netlify.app",
+    code: "",
+    video: null,
+    poster: "/project-images/ramadan-times.png",
+  },
+  {
+    id: "tudc",
+    title: "TUDC",
+    blurb: "University debate club website.",
+    accent: "#be123c",
+    tags: ["Next.js", "TypeScript"],
+    live: "https://tudc.vercel.app/",
+    host: "tudc.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/tudc.png",
   },
 ];
 
@@ -109,37 +291,7 @@ export interface MoreBuild {
   kind: "brain" | "agents" | "xray" | "memory";
 }
 
-// Code-only repositories (no live UI to show).
-export const moreBuilds: MoreBuild[] = [
-  {
-    id: "brain",
-    title: "Brain Tumor MRI",
-    line: "ConvNeXt · ViT · Grad-CAM++",
-    href: "https://github.com/ABRUBAB/brain-tumor-mri-classification",
-    kind: "brain",
-  },
-  {
-    id: "researchforge",
-    title: "ResearchForge-AI",
-    line: "13-agent research system",
-    href: "https://github.com/ABRUBAB/ResearchForge-AI",
-    kind: "agents",
-  },
-  {
-    id: "ur-protonet",
-    title: "UR-ProtoNet",
-    line: "Few-shot chest X-ray",
-    href: "https://github.com/ABRUBAB/UR-ProtoNet",
-    kind: "xray",
-  },
-  {
-    id: "clbench",
-    title: "clbench",
-    line: "Continual-learning benchmark",
-    href: "https://github.com/ABRUBAB/cl-benchmark",
-    kind: "memory",
-  },
-];
+export const moreBuilds: MoreBuild[] = [];
 
 /* ───────────────────────── Research ───────────────────────── */
 
@@ -157,16 +309,12 @@ export interface Paper {
   glyph: GlyphKind;
   doi?: string;
   code?: string;
-  /** shown in the detail view */
   venueFull: string;
   publisher?: string;
   pages?: string;
-  /** exact wording for the status, with dates where the CV gives them */
   statusNote: string;
   authors: string;
-  /** supervisor / collaborator */
   with?: string;
-  /** plain-English summary, written from the abstract or the public repository */
   summary: string;
   ideas: string[];
 }
@@ -179,150 +327,7 @@ export const statusMeta: Record<PaperStatus, { label: string; color: string }> =
   preparing: { label: "In preparation", color: "#8a8984" },
 };
 
-export const papers: Paper[] = [
-  {
-    id: "cactus-vit",
-    title: "Cactus ViT",
-    full: "Sample-Efficient Fine-Grained Classification of Cactus Species Using Hybrid Vision Transformers and Knowledge Distillation",
-    venue: "IEEE ICCIT 2025",
-    venueFull: "2025 28th International Conference on Computer and Information Technology (ICCIT)",
-    publisher: "IEEE",
-    pages: "pp. 4837–4842",
-    year: 2025,
-    status: "published",
-    statusNote: "Published",
-    role: "First author",
-    authors: "A. Rubab, M. T. Hasan",
-    glyph: "vit",
-    doi: "https://doi.org/10.1109/ICCIT68739.2025.11491549",
-    summary:
-      "Telling look-alike species apart is hard when there are few labelled photos. This paper builds a compact pipeline for cactus classification: a hybrid CNN–Vision Transformer teacher, pre-trained with a masked autoencoder, is distilled into a lightweight MobileViT student. Over three seeded runs the student reaches 99.4% accuracy with only a third of the teacher’s parameters.",
-    ideas: ["Hybrid CNN–ViT", "Masked-autoencoder pre-training", "Knowledge distillation", "MobileViT", "Fine-grained recognition"],
-  },
-  {
-    id: "braindistill",
-    title: "BrainDistill",
-    full: "Explainable Multi-Scale Knowledge Distillation with Uncertainty-Aware Inference for Efficient Brain Tumor MRI Classification",
-    venue: "IEEE BECITHCON 2026",
-    venueFull: "International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON 2026) · IUBAT, Dhaka",
-    year: 2026,
-    status: "presented",
-    statusNote: "Accepted and presented, 4–5 September 2026 · proceedings forthcoming",
-    role: "First author",
-    authors: "A. Rubab et al.",
-    glyph: "mri",
-    summary:
-      "Large MRI classifiers are accurate but heavy. BrainDistill passes what a big model knows, at several feature scales, into a compact brain-tumour classifier, then explains its predictions and reports how uncertain it is on each scan.",
-    ideas: ["Knowledge distillation", "Multi-scale features", "Explainable AI", "Uncertainty-aware inference", "Brain MRI"],
-  },
-  {
-    id: "light-bloodnet",
-    title: "Light-BloodNet",
-    full: "An Efficient Attention-Guided Deep Learning Framework with Explainability for Blood Cell Classification",
-    venue: "IEEE BECITHCON 2026",
-    venueFull: "International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON 2026) · IUBAT, Dhaka",
-    year: 2026,
-    status: "presented",
-    statusNote: "Accepted and presented, 4–5 September 2026 · proceedings forthcoming",
-    role: "First author",
-    authors: "A. Rubab et al.",
-    glyph: "cells",
-    summary:
-      "A lightweight, attention-guided network for classifying blood-cell images. Attention steers the model toward the informative parts of each cell so it can stay small and fast, and explanations show what it looked at.",
-    ideas: ["Attention-guided CNN", "Blood-cell classification", "Explainability", "Efficiency"],
-  },
-  {
-    id: "ur-protonet",
-    title: "UR-ProtoNet",
-    full: "UR-ProtoNet: Evidential Retrieval-Augmented Prototypical Networks for Uncertainty-Aware Few-Shot Chest X-Ray Classification Across Domain Shifts",
-    venue: "Intelligence-Based Medicine · Elsevier",
-    venueFull: "Intelligence-Based Medicine",
-    publisher: "Elsevier",
-    year: 2026,
-    status: "review",
-    statusNote: "Submitted · under review",
-    role: "First author",
-    authors: "A. Rubab et al.",
-    glyph: "xray",
-    code: "https://github.com/ABRUBAB/UR-ProtoNet",
-    summary:
-      "With only a handful of labelled chest X-rays, class prototypes are unstable, and models fail silently when a new hospital’s images look different. UR-ProtoNet retrieves matching examples from a curated memory bank, blends them with the few-shot prototypes through a learned gate, and returns an uncertainty score with every prediction, so it can say when it does not know.",
-    ideas: ["Few-shot learning", "Retrieval memory", "Evidential deep learning", "Chest X-ray", "Domain shift"],
-  },
-  {
-    id: "tace-hcc",
-    title: "TACE response in HCC",
-    full: "A Multimodal 3D Peritumoral Representation Learning Framework for Predicting Chemoembolization Resistance in Hepatocellular Carcinoma: An International Multi-Cohort Validation",
-    venue: "Briefings in Bioinformatics · OUP",
-    venueFull: "Briefings in Bioinformatics",
-    publisher: "Oxford University Press",
-    year: 2026,
-    status: "review",
-    statusNote: "Submitted · under review · NBTC project",
-    role: "Co-author",
-    authors: "NanoBio Technology Center (NBTC) research team, DIU · A. Rubab, co-author",
-    with: "Dr. Md. Ali Hossain · Director, NBTC",
-    glyph: "liver",
-    summary:
-      "Chemoembolization (TACE) does not work for every liver-cancer patient. This framework learns from 3D imaging of the tissue around the tumour, together with other data modalities, to predict who is likely to resist TACE, and is validated across international cohorts.",
-    ideas: ["3D peritumoral features", "Multimodal learning", "Hepatocellular carcinoma", "TACE response", "Multi-cohort validation"],
-  },
-  {
-    id: "msea-net",
-    title: "MSEA-Net",
-    full: "MSEA-Net: Uncertainty-Governed Selective Diagnosis through Multi-Scale Evidential Attention for Gastrointestinal Endoscopy",
-    venue: "Elsevier journal · planned",
-    venueFull: "Elsevier journal · submission planned",
-    publisher: "Elsevier",
-    year: 2026,
-    status: "ready",
-    statusNote: "Manuscript complete · submission planned",
-    role: "First author",
-    authors: "A. Rubab et al.",
-    with: "Dr. Md. Zahid Hasan · Director, HIRL",
-    glyph: "gut",
-    code: "https://github.com/ABRUBAB/MSEA-Net",
-    summary:
-      "An endoscopy classifier that knows when to defer. Multi-scale attention and gated feature fusion feed an evidential head that outputs an uncertainty with every prediction; the most uncertain frames are handed to a clinician instead of guessed, with conformal calibration behind the confidence.",
-    ideas: ["Multi-scale attention", "Evidential learning", "Conformal calibration", "Selective prediction", "GI endoscopy"],
-  },
-  {
-    id: "ram-vit",
-    title: "RAM-ViT",
-    full: "RAM-ViT: Retrieval-Augmented Evidential Vision Transformer for Cross-Modal Glioma Grading",
-    venue: "DIU-DoR Poster 2026",
-    venueFull: "Presented as a poster at the DIU-DoR Annual Poster Presentation 2026 · manuscript in preparation",
-    year: 2026,
-    status: "preparing",
-    statusNote: "Poster presented · manuscript in preparation",
-    role: "First author",
-    authors: "A. Rubab et al.",
-    with: "Dr. Md. Ali Hossain · Director, NBTC",
-    glyph: "graph",
-    code: "https://github.com/ABRUBAB/ram_vit",
-    summary:
-      "Glioma MRI is read across several sequences, and models rarely say how sure they are. RAM-ViT feeds a frozen Vision Transformer with paired T1-CE and FLAIR slices, retrieves similar labelled examples from a small support memory, fuses the two sequences with cross-attention, and reports calibrated uncertainty so low-confidence slices can be set aside.",
-    ideas: ["Vision Transformer", "Retrieval-augmented", "Cross-modal fusion", "Evidential learning", "Glioma MRI"],
-  },
-  {
-    id: "puma-mil",
-    title: "PUMA-MIL",
-    full: "PUMA-MIL / PUMA-MIL-Lite: Multimodal Multiple Instance Learning for Glioma Detection with Clinical Interpretability",
-    venue: "Manuscript",
-    venueFull: "Manuscript in preparation",
-    year: 2026,
-    status: "preparing",
-    statusNote: "Manuscript in preparation",
-    role: "First author",
-    authors: "A. Rubab et al.",
-    with: "Dr. Md. Ali Hossain · Director, NBTC",
-    glyph: "bags",
-    code: "https://github.com/ABRUBAB/puma_mil",
-    summary:
-      "Finds tumour-bearing slices in multi-sequence brain MRI by reading each slice in the context of its neighbours. Learned reliability weights decide how much to trust each MRI sequence, a small Transformer models the slice neighbourhood, and prototype-anchored multiple-instance pooling copes with ambiguous boundary slices, with calibrated confidence.",
-    ideas: ["Multiple-instance learning", "Multi-sequence MRI", "Slice context", "Prototype anchoring", "Calibrated confidence"],
-  },
-];
+export const papers: Paper[] = [];
 
 /* ───────────────────────── Experience ───────────────────────── */
 
@@ -335,52 +340,49 @@ export interface Role {
   logo: string;
   logoBg: "light" | "dark";
   tags: string[];
-  /** supervisor / collaborator, shown as a quiet line */
   with?: string;
 }
 
 export const roles: Role[] = [
   {
-    id: "nbtc",
-    title: "Lead Research Assistant",
-    org: "NanoBio Technology Center · DIU",
-    period: "2024 → now",
-    now: true,
-    logo: "/assets/logos/nbtc.webp",
-    logoBg: "light",
-    tags: ["Multimodal oncology AI", "Self-powered sensors"],
-    with: "Dr. Md. Ali Hossain · Director, NBTC",
-  },
-  {
-    id: "hirl",
-    title: "Member",
-    org: "Health Informatics Research Lab · DIU",
-    period: "2023 → now",
-    now: true,
-    logo: "/assets/logos/hirl.webp",
-    logoBg: "light",
-    tags: ["Clinical ML", "MSEA-Net"],
-    with: "Dr. Md. Zahid Hasan · Director, HIRL",
-  },
-  {
-    id: "gpu",
-    title: "AI/ML Developer & Tester",
-    org: "DIU Distributed AI Infrastructure Platform",
+    id: "ascendra",
+    title: "Founder",
+    org: "AscendraLabs",
     period: "2025 → now",
     now: true,
-    logo: "/assets/logos/diu_logo.svg",
+    logo: "",
     logoBg: "light",
-    tags: ["AI/ML", "System testing", "Sustainable energy", "Presented to DIU leadership"],
+    tags: ["Building modern solutions", "Gen-Z developers"],
   },
   {
-    id: "keyoon",
-    title: "AI/ML & Backend Developer",
-    org: "Keyoon.com",
-    period: "2026 → now",
+    id: "zendevz",
+    title: "Co-founder",
+    org: "ZenDevz",
+    period: "2024 → now",
     now: true,
-    logo: "/assets/logos/keyoon.webp",
-    logoBg: "dark",
-    tags: ["FastAPI", "Django", "Model serving"],
+    logo: "",
+    logoBg: "light",
+    tags: ["Software solutions", "Gen-Z"],
+  },
+  {
+    id: "admitpath",
+    title: "Founding Engineer",
+    org: "AdmitPath",
+    period: "2024 – 2025",
+    now: false,
+    logo: "",
+    logoBg: "light",
+    tags: ["Next.js", "Tailwind CSS", "Python", "FastAPI", "PostgreSQL"],
+  },
+  {
+    id: "minitzgo",
+    title: "Web Development Intern",
+    org: "Minitzgo",
+    period: "2024",
+    now: false,
+    logo: "",
+    logoBg: "light",
+    tags: ["React.js", "Bootstrap", "Tailwind CSS", "Node.js"],
   },
 ];
 
@@ -397,48 +399,11 @@ export interface School {
   current?: boolean;
 }
 
-// Newest first, as in the CV.
-export const schools: School[] = [
-  {
-    id: "bsc",
-    level: "B.Sc. in Computer Science & Engineering",
-    org: "Daffodil International University",
-    place: "Daffodil Smart City, Savar, Dhaka",
-    period: "2023 → now",
-    grade: 3.8,
-    scale: 4,
-    gradeLabel: "CGPA",
-    note: "EQF level 6",
-    current: true,
-  },
-  {
-    id: "hsc",
-    level: "Higher Secondary Certificate · Science",
-    org: "B.A.F. Shaheen College Kurmitola",
-    place: "Dhaka",
-    period: "2018 → 2020",
-    grade: 5,
-    scale: 5,
-    gradeLabel: "GPA",
-    note: "Academic Excellence Award",
-  },
-  {
-    id: "dakhil",
-    level: "Dakhil Certificate · Science",
-    org: "Tanjimul Ummah Alim Madrasah",
-    place: "Dhaka",
-    period: "2016 → 2018",
-    grade: 5,
-    scale: 5,
-    gradeLabel: "GPA",
-    note: "SSC equivalent · Bangladesh Madrasah Education Board",
-  },
-];
+export const schools: School[] = [];
 
-// CEFR: A1 = 1 … C2 = 6. Levels are the CV's self-assessment for every skill (listening, reading, writing, speaking).
 export interface Language {
   id: string;
-  lang: string; // BCP 47, for the script
+  lang: string;
   name: string;
   script: string;
   level: string;
@@ -449,8 +414,6 @@ export interface Language {
 export const languages: Language[] = [
   { id: "bn", lang: "bn", name: "Bengali", script: "বাংলা", level: "Native", step: 6, caption: "Mother tongue" },
   { id: "en", lang: "en", name: "English", script: "English", level: "C1", step: 5, caption: "Proficient user" },
-  { id: "hi", lang: "hi", name: "Hindi", script: "हिन्दी", level: "B1", step: 3, caption: "Independent user" },
-  { id: "es", lang: "es", name: "Spanish", script: "Español", level: "A2", step: 2, caption: "Basic user" },
 ];
 
 export interface Honour {
@@ -460,46 +423,19 @@ export interface Honour {
   sub: string;
 }
 
-/** On-stage moments. Photos live in public/assets/photos/. */
 export interface StageMoment {
   id: string;
-  rank: string; // short chip text
-  title: string; // big word
-  event: string; // serif italic line
+  rank: string;
+  title: string;
+  event: string;
   sub: string;
   photo: string;
   project: { name: string; href: string };
 }
 
-export const stage: StageMoment[] = [
-  {
-    id: "champion",
-    rank: "1st place",
-    title: "Champion",
-    event: "AI Hackathon 2026",
-    sub: "Team ShadowForge · Daffodil International University × World AI Alliance",
-    photo: "/assets/photos/champion.webp",
-    project: { name: "NeuralSched", href: "https://neuralsched.vercel.app" },
-  },
-  {
-    id: "fourth",
-    rank: "4th place",
-    title: "4th place",
-    event: "AI DEV FEST 2026",
-    sub: "Inter-University AI Hackathon · Daffodil International University · 7 Oct 2026",
-    photo: "/assets/photos/fourth-place.webp",
-    project: { name: "UVERA", href: "https://uvera-ai.vercel.app" },
-  },
-];
+export const stage: StageMoment[] = [];
 
-export const honours: Honour[] = [
-  { id: "datathon", big: "48 / 196", title: "bKash × NSUCEC Datathon 2026", sub: "AUC 0.98525 · national teams" },
-  { id: "poster", big: "Poster", title: "DIU-DoR Research Poster 2026", sub: "RAM-ViT · Directorate of Research" },
-  { id: "nasa", big: "NASA", title: "Space Apps Challenge 2026", sub: "Dhaka · ShadowAstra Atlas" },
-  { id: "uta", big: "Top 50", title: "Unlock the Algorithm 2024", sub: "DIU ACM Wing" },
-  { id: "takeoff", big: "17th", title: "Take-Off Programming Contest 2023", sub: "DIU Computer Programming Club" },
-  { id: "saifur", big: "1st", title: "Saifur's Web Design Competition", sub: "Champion · 2018" },
-];
+export const honours: Honour[] = [];
 
 /* ───────────────────────── Extracurricular activities ───────────────────────── */
 
@@ -514,105 +450,55 @@ export interface ActivityItem {
   note?: string;
 }
 
-export const activities: ActivityItem[] = [
-  {
-    id: "cpc",
-    kind: "contest",
-    when: "2023 → 24",
-    title: "Executive Member · ACM Wing",
-    org: "DIU Computer Programming Club",
-    note: "Examiner and organiser for Unlock the Algorithm and the Take-Off Programming Contest",
-  },
-  {
-    id: "becithcon",
-    kind: "conference",
-    when: "Sept 2026",
-    title: "Paper Presenter",
-    org: "IEEE BECITHCON 2026 · IUBAT, Dhaka",
-    note: "Presented two accepted papers; presentation and paper certificates received",
-  },
-  {
-    id: "bdaio",
-    kind: "olympiad",
-    when: "2026",
-    title: "Technical Volunteer & Proctor",
-    org: "Bangladesh National AI Olympiad (BDAIO)",
-    note: "Participant coordination and event management",
-  },
-  {
-    id: "ddi",
-    kind: "expo",
-    when: "Jan 2026",
-    title: "Volunteer · Guest Support",
-    org: "Digital Device & Innovation Expo · BICC, Dhaka",
-  },
-  {
-    id: "community",
-    kind: "community",
-    when: "Ongoing",
-    title: "Community volunteering",
-    org: "Mukafa Charity · Uttara Youth Society · Student Welfare Foundation Bangladesh",
-    note: "Judging and management roles",
-  },
-  {
-    id: "school",
-    kind: "school",
-    when: "2018 → 20",
-    title: "Committee Member",
-    org: "IT Club & Atomic Science Club · B.A.F. Shaheen College",
-  },
-  {
-    id: "kaggle",
-    kind: "kaggle",
-    when: "Ongoing",
-    title: "Kaggle practitioner",
-    org: "Medical AI · tabular ML · NLP competitions",
-  },
-];
+export const activities: ActivityItem[] = [];
 
 /* ───────────────────────── Skills ───────────────────────── */
 
-// Straight from the CV's Skills section.
 export const skills: { group: string; items: string[] }[] = [
   {
-    group: "Deep learning & medical AI",
-    items: [
-      "PyTorch", "TensorFlow", "Keras", "MONAI", "Hugging Face Transformers", "Vision Transformers", "Evidential deep learning",
-      "Uncertainty quantification", "Knowledge distillation", "Few-shot & prototype learning", "Federated learning", "RAG",
-      "Medical image classification", "Segmentation",
-    ],
-  },
-  { group: "Explainable AI", items: ["Grad-CAM", "Grad-CAM++", "SHAP", "LIME", "UMAP", "t-SNE"] },
-  {
-    group: "ML & data tools",
-    items: ["scikit-learn", "XGBoost", "LightGBM", "OpenCV", "Albumentations", "Weights & Biases", "Kaggle", "Google Colab"],
+    group: "Languages",
+    items: ["JavaScript", "TypeScript", "Python"],
   },
   {
-    group: "Backend & deployment",
-    items: ["FastAPI", "Django", "Docker", "Git", "GitHub", "CI/CD", "Gradio", "Hugging Face Spaces"],
+    group: "Frontend",
+    items: ["Next.js", "React.js", "Tailwind CSS", "Bootstrap", "shadcn UI", "Aceternity UI"],
   },
-  { group: "Programming", items: ["Python", "C++", "Java", "SQL · MySQL · PostgreSQL", "LaTeX"] },
-  { group: "Office & design", items: ["Microsoft Excel", "Microsoft PowerPoint", "Canva"] },
+  {
+    group: "Backend",
+    items: ["Node.js", "Express.js", "FastAPI"],
+  },
+  {
+    group: "Database",
+    items: ["MongoDB", "PostgreSQL", "MySQL"],
+  },
+  {
+    group: "DevOps & Tools",
+    items: ["Docker", "Cloudflare", "Git", "GitHub"],
+  },
+  {
+    group: "AI",
+    items: ["Groq", "OpenAI"],
+  },
 ];
 
-// The CV's "Personal skills".
 export const strengths: { title: string; line: string }[] = [
-  { title: "Team leadership", line: "Led the winning team at AI Hackathon 2026" },
-  { title: "Contest organising", line: "DIU Computer Programming Club · ACM Wing" },
-  { title: "Research communication", line: "Conference and poster presentations" },
-  { title: "Competitive programming", line: "Data structures and algorithms" },
-  { title: "Kaggle", line: "Medical AI, tabular ML and NLP competitions" },
+  { title: "SaaS Building", line: "Building modern solutions at scale" },
+  { title: "Team Leadership", line: "Leading teams at AscendraLabs & ZenDevz" },
+  { title: "Full-Stack Development", line: "End-to-end product development" },
+  { title: "AI Integration", line: "Integrating AI into products" },
 ];
 
-// Big-type ticker between hero and work.
 export const ticker = [
-  "Medical imaging",
-  "Vision Transformers",
-  "Explainable AI",
-  "Distributed GPUs",
-  "Full-stack",
-  "Federated learning",
-  "Knowledge distillation",
-  "Shipping products",
+  "SaaS Builder",
+  "Full-Stack Developer",
+  "Next.js",
+  "TypeScript",
+  "Python",
+  "FastAPI",
+  "Founder",
+  "20+ Products",
 ];
 
+/* ───────────────────────── About Bio ───────────────────────── */
+
+export const bio = "I'm a 16 year old Software Engineer passionate about building scalable and resilient systems. With 3+ years of experience across the JavaScript and Python ecosystem, I've contributed to high-impact projects at AdmitPath, Minitzgo, Pranerbangla.com, and more. I thrive on designing great user experiences and am deeply passionate about AI and SaaS. #BuildInPublic";

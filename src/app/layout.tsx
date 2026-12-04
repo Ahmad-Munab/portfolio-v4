@@ -14,27 +14,29 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const title = "Abdullah Rubab — AI researcher & engineer";
+const title = "Ahmad Munab — Founder @AscendraLabs | Co-founder @ZenDevz";
 const description =
-  "Medical-imaging AI research, intelligent systems and shipped products. Final-year CSE student at Daffodil International University, applying for MSc programmes in Europe and Australia (Sept 2027).";
+  "16 y/o Software Engineer and SaaS Founder. Building modern solutions with brilliant young minds. 3+ years of experience across JavaScript and Python ecosystems.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
   title,
   description,
-  applicationName: "Abdullah Rubab",
+  applicationName: "Ahmad Munab",
   authors: [{ name: profile.name, url: profile.site }],
   creator: profile.name,
   keywords: [
-    "Abdullah Rubab",
-    "medical AI",
-    "deep learning",
-    "evidential deep learning",
-    "knowledge distillation",
-    "explainable AI",
-    "computer vision",
-    "Daffodil International University",
-    "MSc scholarship",
+    "Ahmad Munab",
+    "Software Engineer",
+    "Full-Stack Developer",
+    "SaaS Builder",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "AI Enthusiast",
+    "AscendraLabs",
+    "ZenDevz",
+    "Bangladesh",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -61,29 +63,16 @@ const person = {
   "@id": `${profile.site}/#person`,
   name: profile.name,
   url: profile.site,
-  image: `${profile.site}/assets/photos/portrait-card.jpg`,
-  jobTitle: "AI researcher & engineer",
+  image: `${profile.site}/Picture.jpeg`,
+  jobTitle: "Founder @AscendraLabs | Co-founder @ZenDevz",
   email: `mailto:${profile.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Daffodil International University" },
-  knowsAbout: ["Medical image analysis", "Deep learning", "Uncertainty quantification", "Explainable AI", "Knowledge distillation"],
-  knowsLanguage: ["Bengali", "English", "Hindi", "Spanish"],
+  address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "Bangladesh" },
+  knowsAbout: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Python", "FastAPI", "MongoDB", "PostgreSQL", "AI/ML", "SaaS Development"],
+  knowsLanguage: ["Bengali", "English"],
   sameAs: socials.map((s) => s.href),
 };
 
-// only work that has actually been published or presented
-const articles = papers
-  .filter((p) => p.status === "published" || p.status === "presented")
-  .map((p) => ({
-    "@type": "ScholarlyArticle",
-    headline: p.full,
-    datePublished: String(p.year),
-    isPartOf: { "@type": "Periodical", name: p.venueFull },
-    author: { "@id": `${profile.site}/#person` },
-    ...(p.doi ? { url: p.doi, sameAs: p.doi } : {}),
-  }));
-
-const personLd = { "@context": "https://schema.org", "@graph": [person, ...articles] };
+const personLd = { "@context": "https://schema.org", "@graph": [person] };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

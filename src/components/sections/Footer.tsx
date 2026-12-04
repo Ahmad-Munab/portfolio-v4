@@ -32,7 +32,7 @@ export default function Footer() {
           transition={{ duration: 1.6, ease: EASE_OUT }}
           className="display outline-text whitespace-nowrap text-center text-[clamp(3rem,14.6vw,15.5rem)] leading-[0.82] [--outline:rgb(245_244_241/0.3)]"
         >
-          Abdullah Rubab
+          Ahmad Munab
         </motion.p>
       </div>
     </footer>

@@ -16,7 +16,7 @@ import { ArrowDown, Download, socialIcon } from "@/components/ui/Icons";
 const DISC =
   "radial-gradient(60% 60% at 86% 96%, rgb(255 90 31 / 0.4), transparent 70%), radial-gradient(120% 120% at 28% 18%, #9db6ff 0%, #3d63ff 38%, #1b35bd 72%, #0c1a66 100%)";
 
-const BUILDS = ["medical-imaging models", "explainable AI", "GPU-cluster software", "multi-agent systems", "products that ship"];
+const BUILDS = ["SaaS products", "modern web apps", "AI-powered tools", "full-stack solutions", "products that ship"];
 
 const MINOR = 120; // tick marks on the dial
 const MAJOR = 24;
@@ -95,11 +95,11 @@ export default function Hero() {
 
           <h1 className="display mt-7 text-[clamp(4.4rem,19vw,5.8rem)] text-ash-50 sm:text-[clamp(4.1rem,12.4vw,11.4rem)]">
             <motion.span style={{ x: line1X }} className="block">
-              <SplitWords text="Abdullah" delay={0.1} play={loaded} />
+              <SplitWords text="Ahmad" delay={0.1} play={loaded} />
             </motion.span>
             <motion.span style={{ x: line2X }} className="block">
               <SplitWords
-                text="Rubab."
+                text="Munab."
                 delay={0.26}
                 play={loaded}
                 wordClassName={() => "serif-italic text-ice pr-[0.08em] text-[1.06em]"}
@@ -123,11 +123,6 @@ export default function Hero() {
             <Magnetic>
               <Button onClick={() => scrollToId("projects")} trailing={<ArrowDown width={17} height={17} />}>
                 View projects
-              </Button>
-            </Magnetic>
-            <Magnetic>
-              <Button variant="outline" href={profile.cv} download leading={<Download width={16} height={16} />}>
-                CV
               </Button>
             </Magnetic>
           </motion.div>
@@ -237,8 +232,8 @@ export default function Hero() {
                   transition={{ duration: 1.25, delay: 0.4, ease: EASE_OUT }}
                 >
                   <Image
-                    src="/assets/photos/portrait-lit.webp"
-                    alt="Portrait of Abdullah Rubab"
+                    src="/Picture.jpeg"
+                    alt="Portrait of Ahmad Munab"
                     width={1086}
                     height={988}
                     priority

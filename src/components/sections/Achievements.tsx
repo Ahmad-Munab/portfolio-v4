@@ -29,7 +29,7 @@ function StageCard({ m }: { m: StageMoment }) {
       ) : (
         <Image
           src={m.photo}
-          alt={`Abdullah Rubab with the ${m.title} trophy at ${m.event}`}
+          alt={`Ahmad Munab with the ${m.title} trophy at ${m.event}`}
           fill
           sizes="(max-width: 1024px) 100vw, 700px"
           onError={() => setFailed(true)}

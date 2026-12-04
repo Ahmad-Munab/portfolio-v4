@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import RedirectPage from "@/components/RedirectPage";
 
 export const metadata: Metadata = {
-  title: "Experience — Abdullah Rubab",
+  title: "Experience — Ahmad Munab",
   robots: { index: false, follow: true },
   alternates: { canonical: "/" },
 };

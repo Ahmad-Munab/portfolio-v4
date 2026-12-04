@@ -11,12 +11,8 @@ import { socialIcon } from "@/components/ui/Icons";
 
 const links = [
   { id: "projects", label: "Projects" },
-  { id: "publications", label: "Publications" },
   { id: "experience", label: "Experience" },
-  { id: "achievements", label: "Achievements" },
-  { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
-  { id: "activities", label: "Activities" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -86,14 +82,14 @@ export default function Nav() {
         >
           <a
             href="#top"
-            aria-label="Abdullah Rubab — back to top"
+            aria-label="Ahmad Munab — back to top"
             onClick={(e) => {
               e.preventDefault();
               scrollToTop();
             }}
             className="grid size-10 place-items-center rounded-full transition-colors hover:bg-white/[0.07]"
           >
-            <Image src="/assets/logos/ar-mark.png" alt="" width={22} height={17} className="h-[17px] w-auto" />
+            <span className="text-sm font-bold text-ash-50">AM</span>
           </a>
 
           <ul className="hidden items-center xl:flex">
@@ -134,15 +130,6 @@ export default function Nav() {
             <Search width={15} height={15} />
             <kbd className="font-mono text-[11px] tracking-wider text-ash-400">{isMac ? "⌘" : "Ctrl"} K</kbd>
           </button>
-
-          <a
-            href={profile.cv}
-            download
-            className="hidden h-10 items-center gap-2 rounded-full bg-ash-50 px-4 text-[13px] font-medium text-ink transition-shadow hover:shadow-[0_8px_30px_-8px_rgb(111_144_255/0.7)] md:inline-flex"
-          >
-            <Download width={15} height={15} />
-            CV
-          </a>
 
           {/* mobile */}
           <button
@@ -228,13 +215,6 @@ export default function Nav() {
                   );
                 })}
               </ul>
-              <a
-                href={profile.cv}
-                download
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-ash-50 px-5 text-sm font-medium text-ink"
-              >
-                <Download width={16} height={16} /> CV
-              </a>
             </div>
           </motion.div>
         )}
