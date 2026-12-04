@@ -14,7 +14,7 @@ export default function About() {
                 About me
               </p>
               <h2 className="mt-3 text-[clamp(1.6rem,2.8vw,2.25rem)] font-medium leading-[1.12] tracking-[-0.03em] text-ash-50">
-                Building real products while still in Class 10.
+                Building real products and AI powered applications
               </h2>
             </div>
 
