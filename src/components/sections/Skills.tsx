@@ -64,7 +64,7 @@ export default function Skills() {
         <div aria-hidden className="pointer-events-none absolute -bottom-52 -left-40 size-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(255_90_31/0.12),transparent)]" />
 
         <div className="section wrap">
-          <SectionHead label="Skills" index="06" lead="Technical" accent="skills." accentClass="text-cobalt-300" />
+          <SectionHead label="Skills" index="03" lead="Technical" accent="skills." accentClass="text-cobalt-300" />
 
           <ul className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-12">
             {main.map((g, i) => (

@@ -3,15 +3,15 @@
 export const profile = {
   name: "Ahmad Munab",
   shortName: "Munab",
-  role: "Founder @AscendraLabs | Co-founder @ZenDevz",
-  tagline: "16 y/o Founder & SaaS Builder. AI Enthusiast.",
+  role: "Student · Founder · Software Engineer · Debater",
+  tagline: "17 y/o Founder · Software Engineer & Debater. Class 10 SSC Candidate.",
   seeking: "Open to opportunities",
-  seekingLong: "Building modern solutions with brilliant young minds",
+  seekingLong: "Building modern SaaS products & full-stack solutions",
   location: "Dhaka, Bangladesh",
   timeZone: "Asia/Dhaka",
   email: "ahmadmunab22@gmail.com",
   academicEmail: "",
-  cv: "",
+  cv: "/Ahmad_Munab_Resume.pdf",
   site: "https://munab.vercel.app",
 } as const;
 
@@ -31,6 +31,8 @@ export interface Project {
   blurb: string;
   accent: string;
   badge?: string;
+  metric?: string;
+  featured?: boolean;
   role?: string;
   tags: string[];
   live: string;
@@ -42,22 +44,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "amar-syllabus",
-    title: "AmarSyllabus",
-    blurb: "A friendly study companion and academic platform for Bangladeshi NCTB and Madrasah curriculum students.",
-    accent: "#3b82f6",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-    live: "https://daily-porashuna.vercel.app/",
-    host: "daily-porashuna.vercel.app",
-    code: "",
-    video: null,
-    poster: "/project-images/amar-syllabus.png",
-  },
-  {
     id: "bengallaunch",
     title: "BengalLaunch",
-    blurb: "A product discovery and launch platform for SaaS products, apps, and tools built by Bangladeshi builders.",
+    blurb: "A product discovery and launch platform for SaaS products, apps, and tools built by Bangladeshi builders — grown to 300+ active users.",
     accent: "#10b981",
+    badge: "300+ users",
+    metric: "300+ Users",
+    featured: true,
+    role: "Founder & Lead Engineer",
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     live: "https://www.bengallaunch.com/",
     host: "bengallaunch.com",
@@ -66,16 +60,78 @@ export const projects: Project[] = [
     poster: "/project-images/bengallaunch.png",
   },
   {
+    id: "amar-syllabus",
+    title: "AmarSyllabus",
+    blurb: "A friendly study companion and academic platform for Bangladeshi NCTB and Madrasah curriculum students.",
+    accent: "#3b82f6",
+    badge: "EdTech",
+    metric: "NCTB & Madrasah",
+    featured: true,
+    role: "Creator & Full-Stack Engineer",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://daily-porashuna.vercel.app/",
+    host: "daily-porashuna.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/amar-syllabus.png",
+  },
+  {
+    id: "admit-path",
+    title: "AdmitPath",
+    blurb: "A two-sided marketplace connecting college applicants with experienced admissions counselors, onboarding a large network of counselors and students.",
+    accent: "#ef4444",
+    badge: "Counselor Network",
+    metric: "Marketplace",
+    role: "Software Engineer",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "PostgreSQL", "Supabase"],
+    live: "https://www.instagram.com/admitpath/",
+    host: "admit-path.com",
+    code: "",
+    video: null,
+    poster: "/project-images/admit-path.png",
+  },
+  {
+    id: "preparify",
+    title: "Preparify",
+    blurb: "AI-powered mock interview preparation platform tailored for Big 4 consulting and audit candidates.",
+    accent: "#06b6d4",
+    badge: "AI SaaS",
+    metric: "Big 4 Prep",
+    role: "Full-Stack & AI Engineer",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "OpenAI"],
+    live: "https://preparify-mvp.vercel.app/",
+    host: "preparify-mvp.vercel.app",
+    code: "",
+    video: null,
+    poster: "/project-images/preparify.png",
+  },
+  {
     id: "ramadan-daily",
     title: "Ramadan Daily",
-    blurb: "A daily companion app for Ramadan, providing accurate Sehri & Iftar timings, checklists, and notification features for Bangladesh.",
+    blurb: "A daily Ramadan companion for Bangladesh with accurate Sehri & Iftar timings, checklists, and notifications — reaching 2,000+ visits and widespread app installs in one Ramadan.",
     accent: "#8b5cf6",
+    badge: "2,000+ visits · High installs",
+    metric: "2,000+ Visits",
+    role: "Creator & Engineer",
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     live: "https://ramadan-daily.ascendralabs.com/",
     host: "ramadan-daily.ascendralabs.com",
     code: "",
     video: null,
     poster: "/project-images/ramadan-daily.png",
+  },
+  {
+    id: "uttara-youth-society",
+    title: "Uttara Youth Society",
+    blurb: "Official community platform for Uttara Youth Society, showcasing youth initiatives, events, and social impact programs.",
+    accent: "#10b981",
+    badge: "Community",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://www.uttarayouthsociety.org/",
+    host: "uttarayouthsociety.org",
+    code: "",
+    video: null,
+    poster: "/project-images/uttarayouthsociety-org.png",
   },
   {
     id: "acs-future-school",
@@ -88,30 +144,6 @@ export const projects: Project[] = [
     code: "",
     video: null,
     poster: "/project-images/acs-affiliation.png",
-  },
-  {
-    id: "admit-path",
-    title: "AdmitPath",
-    blurb: "A Marketplace Connecting College Applicants and Counselors",
-    accent: "#ef4444",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "PostgreSQL", "Supabase"],
-    live: "https://admit-path.com",
-    host: "admit-path.com",
-    code: "",
-    video: null,
-    poster: "/project-images/admit-path.png",
-  },
-  {
-    id: "preparify",
-    title: "Preparify",
-    blurb: "AI Powered Mock Interview Preparation Platform for the big4",
-    accent: "#06b6d4",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "OpenAI"],
-    live: "https://preparify-mvp.vercel.app/",
-    host: "preparify-mvp.vercel.app",
-    code: "",
-    video: null,
-    poster: "/project-images/preparify.png",
   },
   {
     id: "abida-purvin",
@@ -174,18 +206,6 @@ export const projects: Project[] = [
     poster: "/project-images/project-mate.png",
   },
   {
-    id: "promo-bars",
-    title: "PromoBars",
-    blurb: "A customizable promotion bar solution for e-commerce websites",
-    accent: "#f97316",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    live: "https://promo-bars.vercel.app",
-    host: "promo-bars.vercel.app",
-    code: "",
-    video: null,
-    poster: "/project-images/promo-bars.png",
-  },
-  {
     id: "nano-link",
     title: "Nano Link",
     blurb: "URL shortener with analytics and custom links",
@@ -222,18 +242,6 @@ export const projects: Project[] = [
     poster: "/project-images/2-cents-podcast-portfolio.png",
   },
   {
-    id: "bikroybot",
-    title: "BikroyBot",
-    blurb: "Automated bot for Bikroy.com marketplace.",
-    accent: "#eab308",
-    tags: ["Python", "TypeScript"],
-    live: "https://bikroybot.vercel.app/",
-    host: "bikroybot.vercel.app",
-    code: "",
-    video: null,
-    poster: "/project-images/bikroybot.png",
-  },
-  {
     id: "clipping-path",
     title: "Clipping Path",
     blurb: "Image editing service provider website.",
@@ -256,18 +264,6 @@ export const projects: Project[] = [
     code: "",
     video: null,
     poster: "/project-images/hd-real-estate-portfolio.png",
-  },
-  {
-    id: "ramadan-times",
-    title: "Ramadan Times",
-    blurb: "Application for tracking Ramadan timings and schedules.",
-    accent: "#7c3aed",
-    tags: ["Next.js", "TypeScript"],
-    live: "https://ramadan-times.netlify.app/",
-    host: "ramadan-times.netlify.app",
-    code: "",
-    video: null,
-    poster: "/project-images/ramadan-times.png",
   },
   {
     id: "tudc",
@@ -345,34 +341,35 @@ export interface Role {
 
 export const roles: Role[] = [
   {
+    id: "bengallaunch",
+    title: "Founder",
+    org: "BengalLaunch",
+    period: "2025 → now",
+    now: true,
+    logo: "/assets/logos/bengallaunch-logo.png",
+    logoBg: "dark",
+    tags: ["300+ users", "SaaS discovery", "Next.js"],
+  },
+  {
     id: "ascendra",
     title: "Founder",
     org: "AscendraLabs",
     period: "2025 → now",
     now: true,
-    logo: "",
-    logoBg: "light",
+    logo: "/assets/logos/ascendralabs-logo.png",
+    logoBg: "dark",
     tags: ["Building modern solutions", "Gen-Z developers"],
   },
-  {
-    id: "zendevz",
-    title: "Co-founder",
-    org: "ZenDevz",
-    period: "2024 → now",
-    now: true,
-    logo: "",
-    logoBg: "light",
-    tags: ["Software solutions", "Gen-Z"],
-  },
+
   {
     id: "admitpath",
-    title: "Founding Engineer",
+    title: "Software Engineer",
     org: "AdmitPath",
     period: "2024 – 2025",
     now: false,
-    logo: "",
+    logo: "/assets/logos/admit-path.jpg",
     logoBg: "light",
-    tags: ["Next.js", "Tailwind CSS", "Python", "FastAPI", "PostgreSQL"],
+    tags: ["Counselor marketplace", "Next.js", "FastAPI", "PostgreSQL"],
   },
   {
     id: "minitzgo",
@@ -380,9 +377,18 @@ export const roles: Role[] = [
     org: "Minitzgo",
     period: "2024",
     now: false,
-    logo: "",
+    logo: "/assets/logos/minitzgo-logo.jpg",
     logoBg: "light",
     tags: ["React.js", "Bootstrap", "Tailwind CSS", "Node.js"],
+  }, {
+    id: "zendevz",
+    title: "Co-founder",
+    org: "ZenDevz",
+    period: "2024 → now",
+    now: true,
+    logo: "/assets/logos/zendevz-logo.webp",
+    logoBg: "dark",
+    tags: ["Software solutions", "Gen-Z"],
   },
 ];
 
@@ -392,14 +398,26 @@ export interface School {
   org: string;
   place: string;
   period: string;
-  grade: number;
-  scale: number;
-  gradeLabel: "CGPA" | "GPA";
+  badge?: string;
+  grade?: number;
+  scale?: number;
+  gradeLabel?: "CGPA" | "GPA";
   note: string;
   current?: boolean;
 }
 
-export const schools: School[] = [];
+export const schools: School[] = [
+  {
+    id: "ssc",
+    level: "SSC / Dakhil Candidate (Class 10)",
+    org: "Tanzimul Ummah Alim Madrasah",
+    place: "Dhaka, Bangladesh",
+    period: "Class 10 · Current",
+    badge: "SSC Candidate",
+    note: "Balancing Class 10 SSC studies at Tanzimul Ummah Alim Madrasah while founding BengalLaunch and shipping full-stack SaaS products.",
+    current: true,
+  },
+];
 
 export interface Language {
   id: string;
@@ -414,6 +432,8 @@ export interface Language {
 export const languages: Language[] = [
   { id: "bn", lang: "bn", name: "Bengali", script: "বাংলা", level: "Native", step: 6, caption: "Mother tongue" },
   { id: "en", lang: "en", name: "English", script: "English", level: "C1", step: 5, caption: "Proficient user" },
+  { id: "ur", lang: "ur", name: "Urdu / Hindi", script: "اردو / हिन्दी", level: "B2", step: 4, caption: "Upper intermediate" },
+  { id: "ar", lang: "ar", name: "Arabic", script: "العربية", level: "B1", step: 3, caption: "Intermediate" },
 ];
 
 export interface Honour {
@@ -440,17 +460,61 @@ export const honours: Honour[] = [];
 /* ───────────────────────── Extracurricular activities ───────────────────────── */
 
 export type ActivityKind = "contest" | "olympiad" | "expo" | "conference" | "school" | "community" | "kaggle";
+export type ActivityBadgeKind = "science" | "debate" | "ict" | "scout" | "redcross";
 
 export interface ActivityItem {
   id: string;
   kind: ActivityKind;
+  badge: ActivityBadgeKind;
   when: string;
   title: string;
   org: string;
+  tag: string;
   note?: string;
 }
 
-export const activities: ActivityItem[] = [];
+export const activities: ActivityItem[] = [
+  {
+    id: "nhspc-2026",
+    kind: "contest",
+    badge: "ict",
+    when: "2026",
+    title: "Regional Winner — NHSPC",
+    org: "National High School Programming Contest · ICT Division, Bangladesh",
+    tag: "Programming Contest",
+    note: "Recognized at the regional level in the national high school programming competition organized under the ICT Division.",
+  },
+  {
+    id: "debate-2024",
+    kind: "school",
+    badge: "debate",
+    when: "2024",
+    title: "Champion — Inter-Class Debate Tournament",
+    org: "Tanzimul Ummah Alim Madrasah",
+    tag: "Debate",
+    note: "Won 1st place in the school-wide inter-class parliamentary debate competition.",
+  },
+  {
+    id: "drmc-2023",
+    kind: "expo",
+    badge: "science",
+    when: "2023",
+    title: "Champion — DRMC National Science Fest",
+    org: "Dhaka Residential Model College",
+    tag: "National Science Fest",
+    note: "Secured the Champion title competing against students nationwide at DRMC National Science Fest.",
+  },
+  {
+    id: "scout-2025",
+    kind: "community",
+    badge: "scout",
+    when: "2025 – 2026",
+    title: "Patrol Leader — Scout Group",
+    org: "Bangladesh Scouts · School Unit",
+    tag: "Leadership",
+    note: "Leading a scout patrol, organizing team drills, community service, and outdoor leadership activities.",
+  },
+];
 
 /* ───────────────────────── Skills ───────────────────────── */
 
@@ -469,7 +533,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Database",
-    items: ["MongoDB", "PostgreSQL", "MySQL"],
+    items: ["PostgreSQL", "Supabase", "Convex", "MongoDB", "MySQL"],
   },
   {
     group: "DevOps & Tools",
@@ -477,7 +541,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "AI",
-    items: ["Groq", "OpenAI"],
+    items: ["OpenAI", "Groq", "HeyGen", "Vapi"],
   },
 ];
 
@@ -501,4 +565,4 @@ export const ticker = [
 
 /* ───────────────────────── About Bio ───────────────────────── */
 
-export const bio = "I'm a 16 year old Software Engineer passionate about building scalable and resilient systems. With 3+ years of experience across the JavaScript and Python ecosystem, I've contributed to high-impact projects at AdmitPath, Minitzgo, Pranerbangla.com, and more. I thrive on designing great user experiences and am deeply passionate about AI and SaaS. #BuildInPublic";
+export const bio = "I'm a 17 year old Software Engineer passionate about building scalable and resilient systems. With 3+ years of experience across the JavaScript and Python ecosystem, I've contributed to high-impact projects at AdmitPath, Minitzgo, Pranerbangla.com, and more. I thrive on designing great user experiences and am deeply passionate about AI and SaaS. #BuildInPublic";

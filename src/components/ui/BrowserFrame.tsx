@@ -21,7 +21,7 @@ export default function BrowserFrame({
 }: {
   host: string;
   href: string;
-  video: string;
+  video: string | null;
   poster: string;
   accent: string;
   title: string;
@@ -44,8 +44,8 @@ export default function BrowserFrame({
     () => document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"') !== "",
     () => true,
   );
-  const src = mp4 ? video : video.replace(/\.mp4$/, ".webm");
-  const hasVideo = video && video.length > 0;
+  const src = video ? (mp4 ? video : video.replace(/\.mp4$/, ".webm")) : "";
+  const hasVideo = Boolean(video && video.length > 0);
 
   const canPlay = !reduce && !saveData && hasVideo;
 
@@ -57,10 +57,10 @@ export default function BrowserFrame({
   }, [visible, paused, near, canPlay]);
 
   return (
-    <div className="relative">
+    <div className="relative w-full min-w-0">
       <div
         aria-hidden
-        className="absolute -inset-8 -z-10 rounded-[48px] opacity-45"
+        className="pointer-events-none absolute -inset-4 -z-10 rounded-[36px] opacity-40 sm:-inset-8 sm:rounded-[48px]"
         style={{ background: `radial-gradient(60% 60% at 55% 50%, ${accent}66, transparent 72%)` }}
       />
       <a

@@ -1,22 +1,27 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { profile, socials } from "@/content/data";
+import { socials } from "@/content/data";
 import { EASE_OUT, lockScroll, scrollToId, scrollToTop } from "@/lib/scroll";
 import { cn } from "@/lib/cn";
-import { Close, Download, Menu, Search } from "@/components/ui/Icons";
+import { Close, Menu, Search } from "@/components/ui/Icons";
 import { socialIcon } from "@/components/ui/Icons";
 
 const links = [
+  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
 
 export default function Nav() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
   const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
   // client-only fact; the server renders the non-Mac label and React reconciles on hydrate
@@ -56,6 +61,10 @@ export default function Nav() {
 
   const go = (id: string) => {
     setOpen(false);
+    if (!isHome) {
+      router.push(`/#${id}`);
+      return;
+    }
     // let the sheet unlock scrolling before we move
     setTimeout(() => scrollToId(id), open ? 60 : 0);
   };
@@ -81,11 +90,12 @@ export default function Nav() {
           className="glass pointer-events-auto flex items-center gap-1 rounded-full p-1.5 pr-2"
         >
           <a
-            href="#top"
+            href="/#top"
             aria-label="Ahmad Munab — back to top"
             onClick={(e) => {
               e.preventDefault();
-              scrollToTop();
+              if (!isHome) router.push("/");
+              else scrollToTop();
             }}
             className="grid size-10 place-items-center rounded-full transition-colors hover:bg-white/[0.07]"
           >

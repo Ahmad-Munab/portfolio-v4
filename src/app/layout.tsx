@@ -14,28 +14,34 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const title = "Ahmad Munab — Founder @AscendraLabs | Co-founder @ZenDevz";
+const title = "Ahmad Munab — Founder · Software Engineer · Debater";
 const description =
-  "16 y/o Software Engineer and SaaS Founder. Building modern solutions with brilliant young minds. 3+ years of experience across JavaScript and Python ecosystems.";
+  "17 y/o Founder of BengalLaunch, Software Engineer & Debater. Class 10 SSC Candidate serving 1,100+ users, 30K+ page views, and 20+ global clients.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
-  title,
+  title: {
+    default: title,
+    template: `%s — ${profile.name}`,
+  },
   description,
-  applicationName: "Ahmad Munab",
+  applicationName: profile.name,
   authors: [{ name: profile.name, url: profile.site }],
   creator: profile.name,
+  publisher: profile.name,
   keywords: [
     "Ahmad Munab",
+    "BengalLaunch",
     "Software Engineer",
     "Full-Stack Developer",
     "SaaS Builder",
+    "Debater",
     "Next.js",
     "TypeScript",
     "Python",
-    "AI Enthusiast",
     "AscendraLabs",
     "ZenDevz",
+    "Tanzimul Ummah Alim Madrasah",
     "Bangladesh",
   ],
   alternates: { canonical: "/" },
@@ -47,8 +53,22 @@ export const metadata: Metadata = {
     description,
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title, description },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@ahmadmunab",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
@@ -64,7 +84,7 @@ const person = {
   name: profile.name,
   url: profile.site,
   image: `${profile.site}/Picture.jpeg`,
-  jobTitle: "Founder @AscendraLabs | Co-founder @ZenDevz",
+  jobTitle: "Student · Founder · Software Engineer · Debater",
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "Bangladesh" },
   knowsAbout: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Python", "FastAPI", "MongoDB", "PostgreSQL", "AI/ML", "SaaS Development"],
@@ -72,7 +92,16 @@ const person = {
   sameAs: socials.map((s) => s.href),
 };
 
-const personLd = { "@context": "https://schema.org", "@graph": [person] };
+const website = {
+  "@type": "WebSite",
+  "@id": `${profile.site}/#website`,
+  url: profile.site,
+  name: profile.name,
+  description,
+  publisher: { "@id": `${profile.site}/#person` },
+};
+
+const personLd = { "@context": "https://schema.org", "@graph": [person, website] };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

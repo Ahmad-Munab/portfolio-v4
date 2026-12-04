@@ -44,13 +44,20 @@ export default function CommandPalette() {
       run: () => scrollToId(id),
     });
     return [
-      nav("projects", "Projects"),
-      nav("publications", "Publications"),
+      nav("about", "About me"),
+      nav("projects", "Featured Projects"),
+      {
+        id: "go-all-projects",
+        group: "Go to",
+        label: "All Projects (20)",
+        hint: "/projects",
+        icon: <ArrowRight width={16} height={16} />,
+        run: () => void (window.location.href = "/projects"),
+      },
       nav("experience", "Experience"),
-      nav("achievements", "Achievements"),
-      nav("education", "Education"),
       nav("skills", "Skills & languages"),
-      nav("activities", "Extracurricular activities"),
+      nav("education", "Education (SSC Class 10)"),
+      nav("achievements", "Achievements & Activities"),
       nav("contact", "Contact"),
       ...papers.map<Item>((p) => ({
         id: `paper-${p.id}`,

@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 const RING = 2 * Math.PI * 62;
-const SEEN_KEY = "ar-seen";
+const SEEN_KEY = "am-seen";
 
 const preload = (src: string) =>
   new Promise<void>((resolve) => {
@@ -56,8 +55,8 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         : new Promise<void>((res) => window.addEventListener("water:ready", () => res(), { once: true }));
     const tasks = [
       document.fonts?.ready ?? Promise.resolve(),
-      preload("/assets/photos/portrait-lit.webp"),
-      preload("/assets/projects/yinglong-poster.webp"),
+      preload("/Picture.jpeg"),
+      preload("/project-images/bengallaunch.png"),
       waterReady,
     ];
     tasks.forEach((t) => Promise.resolve(t).catch(() => {}).then(() => void finished++));
@@ -172,14 +171,12 @@ export default function Loader({ onDone }: { onDone: () => void }) {
             strokeDashoffset={RING}
           />
         </svg>
-        <Image
-          src="/assets/logos/ar-mark.png"
-          alt="Ahmad Munab"
-          width={384}
-          height={291}
-          priority
-          className="breathe absolute h-auto w-[64px]"
-        />
+        <span
+          aria-label="Ahmad Munab"
+          className="breathe absolute font-serif text-[32px] italic tracking-[-0.04em] text-ash-50"
+        >
+          AM
+        </span>
       </div>
 
       <p

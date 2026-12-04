@@ -60,9 +60,9 @@ void main(){
   vec2 uv  = gl_FragCoord.xy / uRes;
   float asp = uRes.x / uRes.y;
   vec2 p   = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  float t  = uTime * uMotion;
+  float t  = uTime * uMotion * 0.35;
 
-  // pointer ripples → refraction offset + bright rings
+  // pointer ripples → subtle refraction offset + soft rings
   vec2 off = vec2(0.0);
   float ring = 0.0;
   for(int i = 0; i < 8; i++){
@@ -74,38 +74,38 @@ void main(){
     float w = dist - age * 0.34;
     float env = exp(-w * w * 260.0) * exp(-age * 0.95);
     float wv = sin(w * 58.0);
-    off  += (d / (dist + 1e-4)) * wv * env * 0.034;
+    off  += (d / (dist + 1e-4)) * wv * env * 0.014;
     ring += env * (0.45 + 0.55 * wv);
   }
 
-  // domain warp so the light bends and breathes
+  // domain warp so the light bends and breathes gently
   vec2 q = p + off;
   vec2 warp = vec2(noise(q * 1.9 + vec2(0.0, t * 0.05)), noise(q * 1.9 + vec2(5.2, -t * 0.04)));
-  q += (warp - 0.5) * 0.15;
+  q += (warp - 0.5) * 0.1;
 
   float cs = causticMix(q, t);
 
   // light enters from the top-right surface
   vec2 ls = vec2(asp * 0.84, 1.08);
   float surface = smoothstep(1.55, 0.0, distance(uv * vec2(asp, 1.0), ls));
-  float lit = 0.22 + 0.78 * surface;
+  float lit = 0.18 + 0.52 * surface;
 
-  vec3 deep = vec3(0.010, 0.012, 0.032);
-  vec3 teal = vec3(0.016, 0.044, 0.235);
-  vec3 base = mix(deep, teal, pow(surface, 1.35) * 0.92);
+  vec3 deep = vec3(0.010, 0.012, 0.028);
+  vec3 teal = vec3(0.012, 0.026, 0.115);
+  vec3 base = mix(deep, teal, pow(surface, 1.45) * 0.85);
 
   // ash haze, lower-left
   float haze = smoothstep(1.25, 0.0, distance(uv * vec2(asp, 1.0), vec2(0.0, 0.0)));
-  base += vec3(0.064, 0.058, 0.052) * haze * 0.55;
+  base += vec3(0.042, 0.038, 0.035) * haze * 0.45;
 
-  float lvl = mix(0.34, 1.0, uHero);
-  vec3 ice = vec3(0.46, 0.60, 1.0);
-  vec3 col = base + ice * cs * (0.10 + 0.56 * lit) * lvl;
-  col += ice * max(ring, 0.0) * 0.32 * lvl;
+  float lvl = mix(0.22, 0.65, uHero);
+  vec3 ice = vec3(0.42, 0.56, 0.98);
+  vec3 col = base + ice * cs * (0.03 + 0.16 * lit) * lvl;
+  col += ice * max(ring, 0.0) * 0.08 * lvl;
 
   // soft pool of light under the pointer
   float md = distance(p, uMouse);
-  col += ice * exp(-md * md * 8.0) * 0.07 * uMotion * lvl;
+  col += ice * exp(-md * md * 8.0) * 0.035 * uMotion * lvl;
 
   // darken with scroll, vignette the edges
   col *= mix(0.74, 1.0, uHero);

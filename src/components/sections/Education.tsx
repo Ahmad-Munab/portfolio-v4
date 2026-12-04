@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import { languages, schools, type Language, type School } from "@/content/data";
 import { EASE_OUT } from "@/lib/scroll";
 import { cn } from "@/lib/cn";
-import LogoTile from "@/components/ui/LogoTile";
 import Reveal from "@/components/ui/Reveal";
 import Ring from "@/components/ui/Ring";
 import SectionHead from "@/components/ui/SectionHead";
@@ -12,10 +11,12 @@ import Sheet from "@/components/ui/Sheet";
 
 function SchoolCard({ s }: { s: School }) {
   const big = Boolean(s.current);
+  const hasGrade = typeof s.grade === "number" && typeof s.scale === "number" && s.gradeLabel;
   return (
     <div
       className={cn(
-        "grid items-center gap-x-6 gap-y-5 rounded-3xl border border-ink/10 bg-ash-50 p-5 sm:grid-cols-[1fr_auto] sm:p-6",
+        "grid items-center gap-x-6 gap-y-5 rounded-3xl border border-ink/10 bg-ash-50 p-5 sm:p-6",
+        hasGrade && "sm:grid-cols-[1fr_auto]",
         big && "sm:p-7",
       )}
     >
@@ -29,21 +30,17 @@ function SchoolCard({ s }: { s: School }) {
                   <span className="ping-soft absolute inset-0 rounded-full bg-ember-500" />
                   <span className="size-1 rounded-full bg-ember-500" />
                 </span>
-                Final year
+                {s.badge ?? "Current"}
               </span>
             )}
           </div>
-          {/* phones: a small ring in the top corner so the title keeps the full width */}
-          <span className="sm:hidden">
-            <Ring value={s.grade} max={s.scale} size={72} label={s.gradeLabel} />
-          </span>
-        </div>
-        <div className="mt-3 flex items-start gap-4">
-          {big && (
-            <span className="hidden sm:block">
-              <LogoTile src="/assets/logos/diu_logo.svg" alt="Daffodil International University logo" size={52} />
+          {hasGrade && (
+            <span className="sm:hidden">
+              <Ring value={s.grade!} max={s.scale!} size={72} label={s.gradeLabel!} />
             </span>
           )}
+        </div>
+        <div className="mt-3 flex items-start gap-4">
           <div className="min-w-0">
             <h3
               className={cn(
@@ -57,13 +54,15 @@ function SchoolCard({ s }: { s: School }) {
             <p className="font-mono text-[11.5px] tracking-wide text-ash-500">{s.place}</p>
           </div>
         </div>
-        <p className="mt-4 inline-flex rounded-full border border-ink/12 bg-white/60 px-3 py-1 font-mono text-[11px] tracking-wide text-ash-700">
+        <p className="mt-4 inline-flex rounded-xl sm:rounded-full border border-ink/12 bg-white/60 px-3 py-1 font-mono text-[11px] tracking-wide text-ash-700">
           {s.note}
         </p>
       </div>
-      <span className="hidden sm:block">
-        <Ring value={s.grade} max={s.scale} size={big ? 128 : 96} label={s.gradeLabel} />
-      </span>
+      {hasGrade && (
+        <span className="hidden sm:block">
+          <Ring value={s.grade!} max={s.scale!} size={big ? 128 : 96} label={s.gradeLabel!} />
+        </span>
+      )}
     </div>
   );
 }
@@ -145,7 +144,7 @@ export default function Education() {
         <div aria-hidden className="pointer-events-none absolute -left-40 top-10 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(111_144_255/0.3),transparent)]" />
 
         <div className="section wrap">
-          <SectionHead tone="light" label="Education" index="05" lead="My" accent="education." accentClass="text-cobalt-600" />
+          <SectionHead tone="light" label="Education" index="04" lead="My" accent="education." accentClass="text-cobalt-600" />
 
           <div className="mt-12 grid items-start gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-10">
             <ol className="relative space-y-5 pl-7 sm:pl-9 lg:col-span-7">

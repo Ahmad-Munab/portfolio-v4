@@ -36,9 +36,9 @@ function RoleRow({ r, last }: { r: Role; last: boolean }) {
       />
       <motion.div
         variants={rowBody}
-        className="relative grid items-center gap-x-8 gap-y-4 py-7 md:grid-cols-[150px_64px_minmax(0,1fr)_auto] md:py-8"
+        className="relative flex flex-col gap-3.5 py-6 md:grid md:grid-cols-[140px_minmax(0,1fr)_auto] md:items-center md:gap-x-8 md:py-8"
       >
-        <span className="flex items-center gap-2.5 font-mono text-[12px] tracking-wide text-ash-300">
+        <span className="flex items-center gap-2 font-mono text-[11.5px] tracking-wide text-ash-300 sm:text-[12px]">
           {r.now && (
             <span className="relative grid size-2 place-items-center">
               <span className="ping-soft absolute inset-0 rounded-full bg-ember-500" />
@@ -47,14 +47,18 @@ function RoleRow({ r, last }: { r: Role; last: boolean }) {
           )}
           {r.period}
         </span>
-        <LogoTile src={r.logo} dark={r.logoBg === "dark"} alt={`${r.org} logo`} size={56} />
-        <div className="min-w-0 transition-transform duration-500 ease-out-quint group-hover:translate-x-2">
-          <h3 className="text-[clamp(1.45rem,2.8vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ash-50">
-            {r.title}
-          </h3>
-          <p className="mt-2 text-[15px] text-ash-400">{r.org}</p>
-          {r.with && <p className="mt-1.5 font-mono text-[11.5px] tracking-wide text-ash-500">with {r.with}</p>}
+
+        <div className="flex min-w-0 items-center gap-4">
+          <LogoTile src={r.logo} dark={r.logoBg === "dark"} alt={`${r.org} logo`} size={52} />
+          <div className="min-w-0 transition-transform duration-500 ease-out-quint group-hover:translate-x-1.5">
+            <h3 className="text-[clamp(1.25rem,2.4vw,2rem)] font-medium leading-[1.1] tracking-[-0.025em] text-ash-50">
+              {r.title}
+            </h3>
+            <p className="mt-1 text-[14px] text-ash-400 sm:text-[15px]">{r.org}</p>
+            {r.with && <p className="mt-1 font-mono text-[11px] tracking-wide text-ash-500">with {r.with}</p>}
+          </div>
         </div>
+
         <ul className="flex flex-wrap gap-1.5 md:max-w-[280px] md:justify-end">
           {r.tags.map((t) => (
             <li key={t}>
@@ -74,7 +78,7 @@ export default function Experience() {
       <div aria-hidden className="pointer-events-none absolute -left-52 top-[4%] size-[680px] rounded-full bg-[radial-gradient(closest-side,rgb(27_53_189/0.4),transparent)]" />
 
       <div className="wrap relative">
-        <SectionHead label="Experience" index="03" lead="Work" accent="experience." accentClass="text-ash-300" />
+        <SectionHead label="Experience" index="02" lead="Work" accent="experience." accentClass="text-ash-300" />
 
         <ul className="mt-12 lg:mt-16">
           {roles.map((r, i) => (

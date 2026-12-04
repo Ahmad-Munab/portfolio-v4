@@ -30,7 +30,7 @@ export default function Footer() {
           whileInView={{ y: "0%", opacity: 1 }}
           viewport={{ once: true, margin: "0px 0px -5% 0px" }}
           transition={{ duration: 1.6, ease: EASE_OUT }}
-          className="display outline-text whitespace-nowrap text-center text-[clamp(3rem,14.6vw,15.5rem)] leading-[0.82] [--outline:rgb(245_244_241/0.3)]"
+          className="display outline-text whitespace-nowrap text-center text-[clamp(2.4rem,12vw,12rem)] leading-[0.84] [--outline:rgb(245_244_241/0.3)]"
         >
           Ahmad Munab
         </motion.p>

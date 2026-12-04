@@ -36,7 +36,7 @@ export default function SectionHead({
             {label}
           </p>
         </Reveal>
-        <h2 className={cn("display mt-5 text-[clamp(2.8rem,7.4vw,6.4rem)]", light ? "text-ink" : "text-ash-50")}>
+        <h2 className={cn("display mt-4 text-[clamp(2.2rem,5.8vw,4.8rem)]", light ? "text-ink" : "text-ash-50")}>
           {lead && (
             <>
               <SplitWords text={lead} inView />{" "}

@@ -277,9 +277,9 @@ function DetailBody({ p }: { p: Paper }) {
               Code
             </Button>
           )}
-          {!p.doi && !p.code && (
+          {!p.doi && !p.code && (socials as readonly { id: string; href: string }[]).find((s) => s.id === "scholar") && (
             <Button
-              href={socials.find((s) => s.id === "scholar")!.href}
+              href={(socials as readonly { id: string; href: string }[]).find((s) => s.id === "scholar")!.href}
               external
               variant="outlineInk"
               leading={<Scholar width={16} height={16} />}
@@ -459,7 +459,7 @@ function PaperDialog({
 }
 
 export default function Publications() {
-  const scholar = socials.find((s) => s.id === "scholar")!;
+  const scholar = (socials as readonly { id: string; href: string }[]).find((s) => s.id === "scholar");
   const [openId, setOpenId] = useState<string | null>(null);
   // the tile the panel grew from; dropped once the visitor steps to another paper
   const [origin, setOrigin] = useState<string | null>(null);
@@ -513,15 +513,17 @@ export default function Publications() {
             accent="publications."
             accentClass="text-cobalt-600"
             aside={
-              <Button
-                href={scholar.href}
-                external
-                variant="outlineInk"
-                leading={<Scholar width={16} height={16} />}
-                trailing={<ArrowUpRight width={16} height={16} />}
-              >
-                Google Scholar
-              </Button>
+              scholar ? (
+                <Button
+                  href={scholar.href}
+                  external
+                  variant="outlineInk"
+                  leading={<Scholar width={16} height={16} />}
+                  trailing={<ArrowUpRight width={16} height={16} />}
+                >
+                  Google Scholar
+                </Button>
+              ) : undefined
             }
           />
 
