@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/providers/Providers";
+import { Analytics } from "@vercel/analytics/next";
 import { papers, profile, socials } from "@/content/data";
 
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`#loader{display:none!important}.reveal,#top *,.sheet,h1 [style],h2 [style],[style*="opacity:0"],[style*="opacity: 0"],[style*="scaleX(0)"],[style*="scaleY(0)"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );
