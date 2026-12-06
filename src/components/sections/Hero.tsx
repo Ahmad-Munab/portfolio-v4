@@ -148,7 +148,7 @@ export default function Hero() {
             className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/[0.1] pt-6 sm:grid-cols-4"
           >
             <div>
-              <dt className="font-mono text-[11px] tracking-wide text-ash-400">Total users served</dt>
+              <dt className="font-mono text-[11px] tracking-wide text-ash-400">Users served</dt>
               <dd className="mt-1 text-[18px] font-medium tracking-tight text-ash-50">1,100+</dd>
             </div>
             <div>
@@ -156,7 +156,7 @@ export default function Hero() {
               <dd className="mt-1 text-[18px] font-medium tracking-tight text-ash-50">30K+</dd>
             </div>
             <div className="col-span-2 sm:col-span-2">
-              <dt className="font-mono text-[11px] tracking-wide text-ash-400">Total clients served</dt>
+              <dt className="font-mono text-[11px] tracking-wide text-ash-400">Clients from</dt>
               <dd className="mt-1 flex flex-wrap items-center gap-2.5 text-[18px] font-medium tracking-tight text-ash-50">
                 <span>20+</span>
                 <CountryFlags />

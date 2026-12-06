@@ -85,19 +85,28 @@ export default function BrowserFrame({
         </div>
 
         <div className="relative aspect-[16/10] bg-ink">
-          <video
-            ref={vidRef}
-            className="absolute inset-0 size-full object-cover object-top"
-            poster={poster}
-            muted
-            loop
-            playsInline
-            preload="none"
-            tabIndex={-1}
-            aria-hidden
-            // the source is attached only when the card is near the viewport
-            src={canPlay && near ? src : undefined}
-          />
+          {poster && (
+            <img
+              src={poster}
+              alt=""
+              aria-hidden
+              className="absolute inset-0 size-full object-cover object-top"
+            />
+          )}
+          {canPlay && near && (
+            <video
+              ref={vidRef}
+              className="absolute inset-0 size-full object-cover object-top"
+              poster={poster}
+              muted
+              loop
+              playsInline
+              preload="none"
+              tabIndex={-1}
+              aria-hidden
+              src={src}
+            />
+          )}
           {/* hover affordance */}
           <span className="pointer-events-none absolute bottom-4 right-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-ash-50 px-3.5 py-2 text-[12px] font-medium text-ink opacity-0 shadow-lg transition-all duration-300 ease-out-quint group-hover:translate-y-0 group-hover:opacity-100">
             Open live ↗
